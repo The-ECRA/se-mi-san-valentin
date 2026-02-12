@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi San Valentín</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rojo: #e63946;
+            --rojo-oscuro: #b91d2a;
+            --blanco: #ffffff;
+            --sombra: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--blanco);
+            color: var(--rojo);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Pantallas */
+        .screen {
+            text-align: center;
+            transition: opacity 0.5s ease;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 2rem;
+        }
+
+        /* Botones */
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: 2px solid var(--rojo);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #si-btn {
+            background-color: var(--rojo);
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 10;
+        }
+
+        #si-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        #no-btn {
+            background-color: white;
+            color: var(--rojo);
+            /* La transición se aplica al top y left para un movimiento fluido */
+            transition: left 0.3s ease, top 0.3s ease, transform 0.2s;
+            z-index: 5;
+        }
+
+        /* SOBRE (Animación de la carta intacta) */
+        .celebration-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin-top: 50px;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--rojo-oscuro);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px var(--sombra);
+            cursor: pointer;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--rojo);
+            clip-path: polygon(0 35%, 50% 75%, 100% 35%, 100% 100%, 0 100%);
+            z-index: 3;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--rojo);
+            clip-path: polygon(0 0, 50% 50%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.4s ease-in-out, z-index 0.2s;
+            z-index: 4;
+        }
+
+        .letter {
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            width: 90%;
+            height: 80%;
+            background: white;
+            padding: 20px;
+            z-index: 2;
+            transition: transform 0.5s ease-in-out, opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            opacity: 0; 
+        }
+
+        .letter p {
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        /* Estado Abierto */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-120px);
+            opacity: 1;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2rem;
+            z-index: 5;
+            transition: opacity 0.3s;
+        }
+
+        .open .heart {
+            opacity: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla 1 -->
+    <section id="screen1" class="screen">
+        <h1>¿Quieres ser mi San Valentín?</h1>
+        <div class="btn-container">
+            <button id="si-btn">Sí</button>
+            <button id="no-btn">No</button>
+        </div>
+    </section>
+
+    <!-- Pantalla 2 -->
+    <section id="screen2" class="screen hidden" style="opacity: 0;">
+        <h1>SÍÍÍ, YO SABÍA ❤️</h1>
+        <div class="celebration-container">
+            <div class="envelope-wrapper" id="envelope" onclick="toggleEnvelope()">
+                <div class="flap"></div>
+                <div class="heart">❤️</div>
+                <div class="letter">
+                    <p>Estoy muy feliz de tenerte a mi lado, te quiero mucho.</p>
+                </div>
+                <div class="envelope-front"></div>
+            </div>
+        </div>
+        <p style="margin-top: 100px; color: #888; font-size: 0.9rem;">(Toca el sobre para abrirlo)</p>
+    </section>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const siBtn = document.getElementById('si-btn');
+        const screen1 = document.getElementById('screen1');
+        const screen2 = document.getElementById('screen2');
+        const envelope = document.getElementById('envelope');
+
+        let isMoved = false;
+
+        // Lógica del botón No
+        function moverBoton() {
+            // La primera vez que pasa el ratón, sacamos el botón de su caja original
+            if (!isMoved) {
+                const rect = noBtn.getBoundingClientRect();
+                
+                // Creamos un "fantasma" del mismo tamaño para que el botón 'Sí' no se mueva
+                const placeholder = document.createElement('div');
+                placeholder.style.width = rect.width + 'px';
+                placeholder.style.height = rect.height + 'px';
+                noBtn.parentNode.insertBefore(placeholder, noBtn);
+
+                // Fijamos el botón 'No' a la pantalla general
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = rect.left + 'px';
+                noBtn.style.top = rect.top + 'px';
+                noBtn.style.margin = '0';
+                
+                // Forzamos al navegador a registrar esta posición antes de moverlo
+                noBtn.offsetHeight; 
+                isMoved = true;
+            }
+
+            // Calculamos límites para que no se salga de la pantalla
+            const margin = 100; // Distancia mínima que debe moverse
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            
+            // Obtenemos su posición actual
+            const currentX = parseFloat(noBtn.style.left);
+            const currentY = parseFloat(noBtn.style.top);
+
+            let newX, newY;
+
+            // Generar posiciones hasta encontrar una que esté lejos del puntero
+            do {
+                newX = Math.random() * maxX;
+                newY = Math.random() * maxY;
+            } while (
+                Math.abs(newX - currentX) < margin && 
+                Math.abs(newY - currentY) < margin
+            );
+
+            // Aplicar nueva posición
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        }
+
+        noBtn.addEventListener('mouseenter', moverBoton);
+        
+        // Soporte para evitar que logren tocarlo en pantallas táctiles (móviles)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moverBoton();
+        });
+
+        // Transición a la pantalla de festejo
+        siBtn.addEventListener('click', () => {
+            screen1.style.opacity = '0';
+            setTimeout(() => {
+                screen1.classList.add('hidden');
+                screen2.classList.remove('hidden');
+                setTimeout(() => {
+                    screen2.style.opacity = '1';
+                }, 50);
+            }, 500);
+        });
+
+        // Abrir/cerrar sobre
+        function toggleEnvelope() {
+            envelope.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
